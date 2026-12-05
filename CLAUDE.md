@@ -137,7 +137,7 @@ Teilen nur im Freundeskreis: `noindex`, Link-Vorschau über `og:`-Tags in der Vo
 
 ## Quellen und Rang (ddwg/quellen/__init__.py, kleiner = besser)
 Seiten der Orte selbst (derlude 10, strassee 20, groovestation 30, zentralwerk 40,
-sektor 50, azconni 60, tanteju 61, puschkin 62, arteum 63, ostpol 65, scheune 66, chemiefabrik 67, holeoffame 68,
+sektor 50, azconni 60, tanteju 61, puschkin 62, arteum 63, markthalle 64, ostpol 65, scheune 66, chemiefabrik 67, holeoffame 68,
 objektkleina 69) < rauze 70 < omasgegenrechts 80 < terminaldigital 85 < kulturkalender 90 < versammlungen 95 < cybersax 100.
 Davids Regel: **Venue-Seite > Rauze > Sammelkalender (terminal.digital, KK, cybersax).**
 Die Sammelkalender dienen der Vollständigkeit und dem Entdecken.
@@ -147,6 +147,14 @@ Seit 2026-10-02: **objekt klein a** über die Monatsseiten (Menü der Startseite
 das Galerie-JSON `wix-warmup-data` auf /partys: nur Titel, Tag ohne Jahr, Uhrzeit, Bild,
 Ticket-Link, keine Beschreibung. Ebenfalls seit 2026-10-02: **Tante JU** und **Puschkin** über ihre
 iCal-Feeds (`/events.ics`, WordPress-Plugin Events Manager; Puschkin nur Titel, Beginn, Link).
+Seit 2026-12-05 (Davids Wunsch): **Neustädter Markthalle** (`markthalle.py`, kein Herz-Ort). Die Seite führt im Winter nur den
+Kunst-, Antik- und Trödelmarkt, die Termine stehen als Text auf `/markthalle/kunst-antik-troedelmarkt/` (Samstage der
+Wintersaison, „Zusätzliche Sonntage“, Termine zwischen Weihnachten und Neujahr, je mit „jeweils X bis Y Uhr“ nach der Liste).
+Das Saisonende steht nicht auf der Seite, sondern in den Beiträgen der Halle („Bis Ende März“): Wintersaison JJJJ/JJJJ+1 gilt
+darum vom 1. November bis 31. März. Gemessen 05.12.: 23 Termine bis 27.03.2027; vorher kamen die Termine nur über cybersax
+(4 von 2.938 Terminen der Live-Seite, Titel mit „(bis 16.00)“, Link auf die Tagesseite). Ob die Halle am Samstag, 26.12.
+(2. Weihnachtstag) öffnet, sagt die Seite nicht, der Scraper nimmt „jeden Samstag“ wörtlich. Netz: `markthalle-dresden.de`
+musste für die Cloud-Sitzung freigegeben werden (Umgebung „dd-was-geht“).
 Termine mit „(verlegt ins Puschkin)“ / „(hochverlegt in die Tante JU)“ im Titel landen über
 `base.verlegt()` beim neuen Ort. Abgleich 02.10. (eigene Seite gegen Live-Seite, 32 Tage): Paula war
 schon vollständig (kein Scraper nötig). Koralle, Gisela, Klub Neu, Showboxx, Kashay, Club SVS haben
@@ -210,6 +218,12 @@ ansehen, Test-Beispiel in `tests/` ablegen, echter Lauf über GitHub Actions.
 ## Regeln (gelernt, bitte einhalten)
 - **Nichts erfinden.** Beschreibungen kommen nur aus gescraptem Text. Das gilt auch für
   Orte, die man kennt. Öffentlich über echte Dresdner Läden zu schreiben verlangt das.
+- **Flohmärkte gehören zu „Feste & Märkte“** (seit 2026-12-05, Davids Wunsch): Titel auf …flohmarkt, …trödelmarkt,
+  …antikmarkt, …kunstmarkt entscheiden in Stufe 0 für `outdoor` (`_FLOHMARKT_TITLE_RE`), auch wenn die Quelle „Musik“ oder
+  „Party“ sagt („Plattenflohmarkt & Tanztee“ im Lappen stand als Musik). Titel mit Kinder-, Familien-, Baby- oder
+  Spielzeug-Bezug bleiben bei der Quelle und fallen weiter als Familie raus. Dazu stehen „weihnachtsmarkt“,
+  „adventsmarkt“ und „christkindlmarkt“ in `KEYWORD_CATEGORY_MAP` vor „nacht“: Gemessen auf der Live-Seite 04.12.2026
+  standen alle 27 Weihnachtsmarkt-Termine als `musik`. Tests in `tests/test_markthalle.py`.
 - **`sonstiges` ist eine gültige Antwort.** Kategorie-Reihenfolge: **Titel-Stichwort für Demos und Führungen**
   (`_titel_entscheidet` in `normalize.py`, seit 2026-09-29, schlägt die Quelle) →
   Rohkategorie der Quelle → Titel-Stichwort (`normalize.py`) → Art des Ortes, nur wenn
