@@ -92,6 +92,13 @@ QUELLEN = {
         "name": "Puschkin", "rang": 62, "ort": "puschkin",
         "venue_key": "puschkin", "alias": ["puschkin-club", "blauer-salon-puschkin", "club-puschkin"],
     },
+    # Seit 2026-12-05 (Davids Wunsch), kein Herz-Ort: Kunst-, Antik- und Trödelmarkt
+    # der Halle, Termine als Text auf einer festen Seite, siehe markthalle.py.
+    "markthalle": {
+        "name": "Neustädter Markthalle", "rang": 64, "ort": "neustaedter-markthalle",
+        "venue_key": "neustaedter-markthalle",
+        "alias": ["markthalle-dresden", "neustaedter-markthalle-dresden", "markthalle-neustadt"],
+    },
 }
 
 # Ortsnamen von Haeusern ohne eigene Quelle, die die Aggregatoren

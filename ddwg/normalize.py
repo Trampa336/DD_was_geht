@@ -54,6 +54,11 @@ KEYWORD_CATEGORY_MAP = {
     "film": "kultur", "kino": "kultur",
     "konzert": "musik", "musik": "musik", "party": "musik", "dj": "musik",
     "disco": "musik",
+    # Weihnachts- und Adventsmaerkte muessen vor "nacht" stehen ("Weihnachtsmarkt"
+    # enthaelt "weihnacht"): gemessen auf der Live-Seite 04.12.2026 standen alle 27
+    # Weihnachtsmarkt-Termine als musik. "Konzert und Weihnachtsmarkt" bleibt musik
+    # ("konzert" steht weiter oben).
+    "weihnachtsmarkt": "outdoor", "adventsmarkt": "outdoor", "christkindlmarkt": "outdoor",
     # "band" hat denselben Fehlerfreund-Fehler wie "rave"/"jam" unten
     # (faengt "Bundesverbands"/"Chorverband", P4e 2026-09-11: 1 Fall im
     # Bestand real falsch - "Jahrestagung des Bundesverbands
@@ -381,13 +386,31 @@ _FUEHRUNG_FALSE_FRIENDS = ("vorfuehrung", "auffuehrung", "einfuehrung", "entfueh
                            "ueberfuehrung", "zufuehrung", "fortfuehrung", "weiterfuehrung")
 
 
+# Flohmaerkte (Davids Wunsch 05.12.2026: gehoeren zu "Feste & Maerkte"). Der Titel
+# entscheidet vor der Quelle, weil Quellen sie sonst nach dem Ort einsortieren
+# ("Plattenflohmarkt & Tanztee" im Lappen stand als Musik, gemessen auf der
+# Live-Seite 04.12.). Ganze Woerter, die auf ...flohmarkt/-troedelmarkt/-antikmarkt/
+# -kunstmarkt enden (Elbeflohmarkt, Hofflohmarkt, "Kunst-, Antik- und
+# Troedelmarkt"). "Romantik" faengt dadurch nichts mehr (kein "antik" als Teilstring).
+_FLOHMARKT_TITLE_RE = re.compile(
+    r"(?:^|-)[a-z]*(?:floh|troedel|antik|kunst)(?:markt|maerkte)(?=-|$)"
+)
+# Kinder-, Familien- und Babysachen-Maerkte bleiben bei der Quellkategorie, damit
+# sie wie bisher als Familie aussortiert werden (Davids Entscheidung 29./30.09.).
+_FLOHMARKT_FAMILIE_RE = re.compile(
+    r"kinder|kids|familie|eltern|baby|babys|hosenscheisser|mutter|spielzeug"
+)
+
+
 def _titel_entscheidet(slug):
-    """Stufe 0: 'demo', 'fuehrungen' oder None."""
+    """Stufe 0: 'demo', 'fuehrungen', 'outdoor' (Flohmarkt) oder None."""
     if _DEMO_TITLE_RE.search(slug) and not _DEMO_FALSE_FRIENDS_RE.search(slug):
         return "demo"
     for m in _FUEHRUNG_TITLE_RE.finditer(slug):
         if not any(w in m.group(1) for w in _FUEHRUNG_FALSE_FRIENDS):
             return "fuehrungen"
+    if _FLOHMARKT_TITLE_RE.search(slug) and not _FLOHMARKT_FAMILIE_RE.search(slug):
+        return "outdoor"
     return None
 
 
