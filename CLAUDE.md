@@ -155,6 +155,10 @@ darum vom 1. November bis 31. März. Gemessen 05.12.: 23 Termine bis 27.03.2027;
 (4 von 2.938 Terminen der Live-Seite, Titel mit „(bis 16.00)“, Link auf die Tagesseite). Ob die Halle am Samstag, 26.12.
 (2. Weihnachtstag) öffnet, sagt die Seite nicht, der Scraper nimmt „jeden Samstag“ wörtlich. Netz: `markthalle-dresden.de`
 musste für die Cloud-Sitzung freigegeben werden (Umgebung „dd-was-geht“).
+Seit 2027-01-01: **Ostpol** auf die neu gebaute Seite umgestellt (`<li>` mit `<time datetime>` statt `td.terminbox`).
+Der alte Scraper lieferte seit Ende November 0 Termine, ohne dass der Lauf es meldete. Gemessen 01.01.2027:
+18 Termine auf ost-pol.de, davon 8 über andere Quellen auf der Live-Seite. **Puschkin** geprüft: Feed vollständig,
+der Club führt selbst nur einen Termin.
 Termine mit „(verlegt ins Puschkin)“ / „(hochverlegt in die Tante JU)“ im Titel landen über
 `base.verlegt()` beim neuen Ort. Abgleich 02.10. (eigene Seite gegen Live-Seite, 32 Tage): Paula war
 schon vollständig (kein Scraper nötig). Koralle, Gisela, Klub Neu, Showboxx, Kashay, Club SVS haben
